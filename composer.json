@@ -1,6 +1,6 @@
 {
     "name": "cengizkemec/flarum-social",
-    "description": "Discord-inspired social community platform for Flarum 2.0: public visitor browsing, social feed, media, rooms, voice, messaging, moderation and full ACP.",
+    "description": "Discord-inspired social community platform for Flarum 2.1: public visitor browsing, social feed, media, rooms, voice, messaging, moderation and full ACP.",
     "type": "flarum-extension",
     "keywords": [
         "flarum",
@@ -27,7 +27,7 @@
     },
     "require": {
         "php": "^8.3",
-        "flarum/core": "^2.0"
+        "flarum/core": "^2.1.0"
     },
     "suggest": {
         "league/flysystem-aws-s3-v3": "Required only when using S3-compatible media storage.",

@@ -41,8 +41,8 @@ export default class CommentCard {
       });
   }
 
-  remove(): void {
-    if (!confirm(app.translator.trans('cengizkemec-social.forum.comments.confirm_delete') as string)) return;
+  async remove(): Promise<void> {
+    if (!(await app.confirm({ message: app.translator.trans('cengizkemec-social.forum.comments.confirm_delete'), danger: true }))) return;
 
     del(`/social/comments/${this.attrs.comment.id}`)
       .then((response: any) => {

@@ -75,8 +75,8 @@ export default class PostCard {
     });
   }
 
-  remove(): void {
-    if (!confirm(app.translator.trans('cengizkemec-social.forum.post.confirm_delete') as string)) return;
+  async remove(): Promise<void> {
+    if (!(await app.confirm({ message: app.translator.trans('cengizkemec-social.forum.post.confirm_delete'), danger: true }))) return;
 
     del(`/social/posts/${this.attrs.post.id}`)
       .then(() => {

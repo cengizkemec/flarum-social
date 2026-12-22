@@ -2,6 +2,14 @@
 
 All notable changes to Flarum Social are documented here.
 
+## 1.2.0 - 2026-12-22
+
+- Added Flarum 2.1 support and bumped `flarum/core` to `^2.1.0`.
+- Delete confirmations across the forum, rooms, messages, media and admin panel now use Flarum 2.1's `app.confirm()` dialog instead of the browser's `confirm()`.
+- Updated the frontend build toolchain to `flarum-webpack-config` 3.1 and TypeScript 5.9.
+- Kept Flarum Realtime and Pusher publishing compatible with Flarum 2.1.
+- Verified the English and Turkish locale trees, PHP syntax and rebuilt the committed frontend assets.
+
 ## 1.1.19 - 2026-11-25
 
 - Fixed media attachments in the Social post composer. Uploading a file no longer throws `Cannot read properties of undefined (reading 'onUploading')`, leaves the composer in a permanent uploading state, hides the attachment preview or keeps the publish button disabled.

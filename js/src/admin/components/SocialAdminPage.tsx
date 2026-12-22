@@ -76,8 +76,8 @@ export default class SocialAdminPage extends ExtensionPage {
       });
   }
 
-  resolveReport(report: any, action: 'none' | 'delete'): void {
-    if (action === 'delete' && !confirm(app.translator.trans('cengizkemec-social.admin.reports.confirm_delete') as string)) return;
+  async resolveReport(report: any, action: 'none' | 'delete'): Promise<void> {
+    if (action === 'delete' && !(await app.confirm({ message: app.translator.trans('cengizkemec-social.admin.reports.confirm_delete'), danger: true }))) return;
 
     this.actionLoading = true;
 
@@ -204,7 +204,7 @@ export default class SocialAdminPage extends ExtensionPage {
           m('p', {}, app.translator.trans('cengizkemec-social.admin.cleanup.text')),
           m('div', { className: 'SocialAdminActions' }, [
             m('button', { className: 'Button', onclick: () => this.runCleanup(true), loading: this.actionLoading }, app.translator.trans('cengizkemec-social.admin.cleanup.dry_run')),
-            m('button', { className: 'Button Button--danger', onclick: () => { if (confirm(app.translator.trans('cengizkemec-social.admin.cleanup.confirm') as string)) this.runCleanup(false); }, loading: this.actionLoading }, app.translator.trans('cengizkemec-social.admin.cleanup.run')),
+            m('button', { className: 'Button Button--danger', onclick: async () => { if (await app.confirm({ message: app.translator.trans('cengizkemec-social.admin.cleanup.confirm'), danger: true })) this.runCleanup(false); }, loading: this.actionLoading }, app.translator.trans('cengizkemec-social.admin.cleanup.run')),
           ]),
           this.cleanupResult ? m('pre', { className: 'SocialAdminResult' }, JSON.stringify(this.cleanupResult, null, 2)) : null,
         ]),

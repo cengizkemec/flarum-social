@@ -1,10 +1,10 @@
 # Installation
 
-This guide covers a production Flarum 2.0 installation, a local development checkout, LiveKit, permissions, cleanup and upgrades.
+This guide covers a production Flarum 2.1 installation, a local development checkout, LiveKit, permissions, cleanup and upgrades.
 
 ## Requirements
 
-- Flarum 2.0.x
+- Flarum 2.1.x
 - PHP 8.3 or newer with the extensions required by Flarum
 - MySQL 8+, MariaDB 10.6+, PostgreSQL 13+ or SQLite
 - HTTPS in production. Browsers only allow microphone and screen capture on secure origins, except for `localhost`.

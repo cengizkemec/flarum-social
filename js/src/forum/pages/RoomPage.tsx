@@ -184,8 +184,8 @@ export default class RoomPage extends SocialPage {
       .catch(handleApiError);
   }
 
-  removeRoom(): void {
-    if (!confirm(app.translator.trans('cengizkemec-social.forum.rooms.confirm_delete') as string)) return;
+  async removeRoom(): Promise<void> {
+    if (!(await app.confirm({ message: app.translator.trans('cengizkemec-social.forum.rooms.confirm_delete'), danger: true }))) return;
 
     del(`/social/rooms/${this.room.id}`)
       .then(() => m.route.set(app.route('social.rooms')))

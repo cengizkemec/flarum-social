@@ -106,8 +106,8 @@ export default class DirectThread {
       .finally(() => m.redraw());
   }
 
-  remove(message: any): void {
-    if (!confirm(app.translator.trans('cengizkemec-social.forum.messages.confirm_delete') as string)) return;
+  async remove(message: any): Promise<void> {
+    if (!(await app.confirm({ message: app.translator.trans('cengizkemec-social.forum.messages.confirm_delete'), danger: true }))) return;
     del(`/social/dm/messages/${message.id}`)
       .then(() => (this.messages = this.messages.filter((item) => item.id !== message.id)))
       .catch(handleApiError);

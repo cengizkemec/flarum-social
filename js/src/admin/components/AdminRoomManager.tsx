@@ -61,8 +61,8 @@ export default class AdminRoomManager {
     });
   }
 
-  removeRoom(room: any): void {
-    if (!confirm(app.translator.trans('cengizkemec-social.admin.rooms.confirm_delete') as string)) return;
+  async removeRoom(room: any): Promise<void> {
+    if (!(await app.confirm({ message: app.translator.trans('cengizkemec-social.admin.rooms.confirm_delete'), danger: true }))) return;
     adminDelete(`/social/admin/rooms/${room.id}`).then(() => this.load()).catch((error: any) => app.alerts.show({ type: 'error' }, error.message));
   }
 
@@ -128,8 +128,8 @@ export default class AdminRoomManager {
       .catch((error: any) => app.alerts.show({ type: 'error' }, error.message));
   }
 
-  removeCategory(category: any): void {
-    if (!confirm(app.translator.trans('cengizkemec-social.admin.rooms.confirm_category_delete') as string)) return;
+  async removeCategory(category: any): Promise<void> {
+    if (!(await app.confirm({ message: app.translator.trans('cengizkemec-social.admin.rooms.confirm_category_delete'), danger: true }))) return;
     adminDelete(`/social/admin/categories/${category.id}`).then(() => this.load()).catch((error: any) => app.alerts.show({ type: 'error' }, error.message));
   }
 
@@ -168,8 +168,8 @@ export default class AdminRoomManager {
       });
   }
 
-  removeChannel(channel: any): void {
-    if (!confirm(app.translator.trans('cengizkemec-social.admin.rooms.confirm_channel_delete') as string)) return;
+  async removeChannel(channel: any): Promise<void> {
+    if (!(await app.confirm({ message: app.translator.trans('cengizkemec-social.admin.rooms.confirm_channel_delete'), danger: true }))) return;
     adminDelete(`/social/admin/channels/${channel.id}`).then(() => this.load()).catch((error: any) => app.alerts.show({ type: 'error' }, error.message));
   }
 

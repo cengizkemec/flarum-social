@@ -165,8 +165,8 @@ export default class StoryViewerModal extends Modal {
         story.canDelete
           ? m(Button, {
               className: 'Button Button--link SocialStoryViewer-delete',
-              onclick: () => {
-                if (!confirm(app.translator.trans('cengizkemec-social.forum.stories.confirm_delete') as string)) return;
+              onclick: async () => {
+                if (!(await app.confirm({ message: app.translator.trans('cengizkemec-social.forum.stories.confirm_delete'), danger: true }))) return;
                 import('../../common/api').then(({ del }) => del(`/social/stories/${story.id}`).then(() => this.hide()).catch((error: any) => app.alerts.show({ type: 'error' }, error.message)));
               },
             }, app.translator.trans('cengizkemec-social.forum.stories.delete'))

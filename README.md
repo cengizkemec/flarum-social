@@ -1,6 +1,6 @@
 # Flarum Social
 
-Flarum Social is a Flarum 2.0 extension that adds a Discord-inspired community layer on top of Flarum: a public social feed, media, profiles, rooms, text channels, direct messages, LiveKit voice rooms, moderation and a complete admin panel.
+Flarum Social is a Flarum 2.1 extension that adds a Discord-inspired community layer on top of Flarum: a public social feed, media, profiles, rooms, text channels, direct messages, LiveKit voice rooms, moderation and a complete admin panel.
 
 It is a native Flarum extension. It uses Flarum users, sessions, permissions, translations, the s9e text formatter and the Flarum SPA router. No core files are modified.
 
@@ -64,7 +64,7 @@ More screenshots are in [docs/screenshots](docs/screenshots). Recent release not
 
 ## Requirements
 
-- Flarum 2.0.x
+- Flarum 2.1.x
 - PHP 8.3+
 - MySQL/MariaDB, PostgreSQL or SQLite
 - Node.js only when rebuilding the bundled JavaScript

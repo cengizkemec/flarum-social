@@ -58,8 +58,8 @@ export default class MediaPage extends SocialPage {
       });
   }
 
-  remove(item: any): void {
-    if (!confirm(app.translator.trans('cengizkemec-social.forum.media.confirm_delete') as string)) return;
+  async remove(item: any): Promise<void> {
+    if (!(await app.confirm({ message: app.translator.trans('cengizkemec-social.forum.media.confirm_delete'), danger: true }))) return;
 
     del(`/social/media/${item.id}`)
       .then(() => {
