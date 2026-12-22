@@ -1,6 +1,7 @@
 import app from 'flarum/forum/app';
 import { extend } from 'flarum/common/extend';
 import Button from 'flarum/common/components/Button';
+import LinkButton from 'flarum/common/components/LinkButton';
 import SocialState from './SocialState';
 
 function isSelf(user: any): boolean {
@@ -34,15 +35,29 @@ export function installProfileIntegration(): void {
   (extend as any)('flarum/forum/components/UserPage', 'navItems', function (this: any, items: any) {
     if (!app.forum?.attribute<boolean>('socialEnabled') || !isSelf(this.user)) return;
 
+    const username = this.user?.username?.() || app.session.user?.username?.();
+    if (!username) return;
+
     items.add(
       'socialProfile',
-      m(Button, { className: 'Button', icon: 'fas fa-user-pen', onclick: openSocialProfile }, app.translator.trans('cengizkemec-social.forum.profile.social_profile')),
+      m(LinkButton, { href: app.route('social.profile', { username }), icon: 'fas fa-user-pen' }, app.translator.trans('cengizkemec-social.forum.profile.social_profile')),
       55
     );
 
     items.add(
       'socialVoice',
-      m(Button, { className: 'Button', icon: 'fas fa-headset', onclick: openVoiceSettings }, app.translator.trans('cengizkemec-social.forum.voice.settings_title')),
+      m(
+        LinkButton,
+        {
+          href: '#',
+          icon: 'fas fa-headset',
+          onclick: (e: Event) => {
+            e.preventDefault();
+            openVoiceSettings();
+          },
+        },
+        app.translator.trans('cengizkemec-social.forum.voice.settings_title')
+      ),
       54
     );
   });

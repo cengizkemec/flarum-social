@@ -2,6 +2,11 @@
 
 All notable changes to Flarum Social are documented here.
 
+## 1.2.1 - 2026-12-22
+
+- Fixed the alignment of the **Social Profile** and **Voice Settings** entries in the profile/settings sidebar. They now use Flarum `LinkButton` items like the core user navigation entries instead of plain centered `Button` controls.
+- The Social profile entry links directly to the member's Social profile and the voice entry opens the voice settings modal.
+
 ## 1.2.0 - 2026-12-22
 
 - Added Flarum 2.1 support and bumped `flarum/core` to `^2.1.0`.
